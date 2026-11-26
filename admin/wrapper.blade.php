@@ -1,22 +1,28 @@
 @php
   $isSettings = request()->is('admin/settings') && !request()->is('admin/settings/*');
-  $prmAdvFavicon = null;
-  try {
-    $prmFavRow = \Illuminate\Support\Facades\DB::table('settings')->where('key', 'prmadvanched::favicon')->first();
-    $prmFavFile = null;
-    if ($prmFavRow) {
-      try { $prmFavFile = unserialize($prmFavRow->value); } catch (\Throwable $e) { $prmFavFile = $prmFavRow->value; }
-    }
-    $prmFavPath = base_path('.blueprint/extensions/prmadvanched/assets/' . $prmFavFile);
-    if (is_string($prmFavFile) && $prmFavFile !== '' && is_file($prmFavPath)) {
-      $prmFavVer = '0';
-      $prmFavVerRow = \Illuminate\Support\Facades\DB::table('settings')->where('key', 'prmadvanched::favicon_v')->first();
-      if ($prmFavVerRow) {
-        try { $prmFavVer = (string) unserialize($prmFavVerRow->value); } catch (\Throwable $e) { $prmFavVer = (string) $prmFavVerRow->value; }
+  $prmAdvRead = static function (string $record) {
+    try {
+      $row = \Illuminate\Support\Facades\DB::table('settings')->where('key', 'prmadvanched::' . $record)->first();
+      $file = null;
+      if ($row) {
+        try { $file = unserialize($row->value); } catch (\Throwable $e) { $file = $row->value; }
       }
-      $prmAdvFavicon = '/assets/extensions/prmadvanched/' . rawurlencode($prmFavFile) . '?v=' . rawurlencode($prmFavVer);
+      $path = base_path('.blueprint/extensions/prmadvanched/assets/' . $file);
+      if (!is_string($file) || $file === '' || !is_file($path)) {
+        return null;
+      }
+      $ver = '0';
+      $verRow = \Illuminate\Support\Facades\DB::table('settings')->where('key', 'prmadvanched::' . $record . '_v')->first();
+      if ($verRow) {
+        try { $ver = (string) unserialize($verRow->value); } catch (\Throwable $e) { $ver = (string) $verRow->value; }
+      }
+      return '/assets/extensions/prmadvanched/' . rawurlencode($file) . '?v=' . rawurlencode($ver);
+    } catch (\Throwable $e) {
+      return null;
     }
-  } catch (\Throwable $e) {}
+  };
+  $prmAdvFavicon = $prmAdvRead('favicon');
+  $prmAdvPanelBg = $prmAdvRead('bg-panel');
 @endphp
 @if($prmAdvFavicon)
   <script>
@@ -33,6 +39,24 @@
       for (var i = 0; i < links.length; i++) links[i].href = url;
     })();
   </script>
+@endif
+@if($prmAdvPanelBg)
+  <style>
+    /* Admin layout: dashboard wrapper is not loaded here — inject panel bg */
+    html, body {
+      background-color: #181f27 !important;
+      background-image: linear-gradient(rgba(24, 31, 39, .58), rgba(24, 31, 39, .72)), url(@json($prmAdvPanelBg)) !important;
+      background-size: cover !important;
+      background-position: center center !important;
+      background-attachment: fixed !important;
+      background-repeat: no-repeat !important;
+    }
+    body > .wrapper,
+    .content-wrapper {
+      background: transparent !important;
+      background-color: transparent !important;
+    }
+  </style>
 @endif
 
 @if($isSettings)
