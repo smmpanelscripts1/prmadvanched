@@ -7,7 +7,7 @@
     if ($prmFavRow) {
       try { $prmFavFile = unserialize($prmFavRow->value); } catch (\Throwable $e) { $prmFavFile = $prmFavRow->value; }
     }
-    $prmFavPath = '/app/.blueprint/extensions/prmadvanched/assets/' . $prmFavFile;
+    $prmFavPath = base_path('.blueprint/extensions/prmadvanched/assets/' . $prmFavFile);
     if (is_string($prmFavFile) && $prmFavFile !== '' && is_file($prmFavPath)) {
       $prmFavVer = '0';
       $prmFavVerRow = \Illuminate\Support\Facades\DB::table('settings')->where('key', 'prmadvanched::favicon_v')->first();

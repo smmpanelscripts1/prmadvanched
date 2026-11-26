@@ -6,7 +6,7 @@
       if ($row) {
         try { $file = unserialize($row->value); } catch (\Throwable $e) { $file = $row->value; }
       }
-      $path = '/app/.blueprint/extensions/prmadvanched/assets/' . $file;
+      $path = base_path('.blueprint/extensions/prmadvanched/assets/' . $file);
       if (!is_string($file) || $file === '' || !is_file($path)) {
         return null;
       }

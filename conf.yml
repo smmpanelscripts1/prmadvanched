@@ -3,7 +3,7 @@ info:
   identifier: "prmadvanched"
   description: "Logo, favicon, arka plan, captcha, oturum ve panel/API IP firewall."
   flags: ""
-  version: "1.6.0"
+  version: "1.6.1"
   target: "beta-2026-08"
   author: "Peto"
   icon: ""

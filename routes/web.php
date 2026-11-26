@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Pterodactyl\Http\Middleware\AdminAuthenticate;
 
-$assetsDir = '/app/.blueprint/extensions/prmadvanched/assets';
+$assetsDir = base_path('.blueprint/extensions/prmadvanched/assets');
 $allowed = [
     'image/png' => 'png',
     'image/jpeg' => 'jpg',
