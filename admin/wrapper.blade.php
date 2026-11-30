@@ -139,7 +139,7 @@
         cap.innerHTML =
           '<div class="box-header with-border"><h3 class="box-title">Captcha</h3></div>' +
           '<div class="box-body">' +
-            '<p>Login, şifre sıfırlama, yeni şifre ve 2FA formlarında gösterilir. Panelin kendi reCAPTCHA ayarını kapalı tut.</p>' +
+            '<p>Giriş ve şifre formlarında gösterilir.</p>' +
             '<div class="prm-adv-field"><label>Sağlayıcı</label>' +
               '<select id="prm-adv-cap-provider">' +
                 '<option value="off">Kapalı</option>' +
@@ -161,7 +161,7 @@
         fw.innerHTML =
           '<div class="box-header with-border"><h3 class="box-title">IP firewall</h3></div>' +
           '<div class="box-body">' +
-            '<p>Ban herkese uygulanır. Panel whitelist sadece tarayıcı/login içindir. API whitelist ayrıdır (otomasyon). Wings <code>/api/remote</code> muaf.</p>' +
+            '<p>Yasaklar tüm erişimlere uygulanır. Panel ve API beyaz listeleri ayrıdır.</p>' +
             '<p class="prm-adv-hint" id="prm-adv-fw-me">Senin IP: —</p>' +
             '<div class="prm-adv-field"><label>Durum</label>' +
               '<select id="prm-adv-fw-enabled"><option value="1">Açık</option><option value="0">Kapalı</option></select></div>' +

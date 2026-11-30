@@ -120,6 +120,12 @@ $store = static function (Request $request, string $kind) use ($assetsDir, $allo
 
     $name = $kinds[$kind]['file'] . '.' . $allowed[$mime];
     $file->move($assetsDir, $name);
+    // PRM_ADV_PUBLIC_MIRROR: some hosts cannot serve .blueprint asset symlinks via nginx
+    $pubDir = public_path('assets/extensions/prmadvanched');
+    if (!is_dir($pubDir)) {
+        @mkdir($pubDir, 0755, true);
+    }
+    @copy($assetsDir . '/' . $name, $pubDir . '/' . $name);
     $writeSetting($kinds[$kind]['file'], $name);
     $writeSetting($kinds[$kind]['file'] . '_v', (string) time());
 
@@ -135,6 +141,10 @@ $forget = static function (string $kind) use ($assetsDir, $kinds, $readAsset, $w
     $existing = $readAsset($kind);
     if ($existing && is_file($assetsDir . '/' . $existing['file'])) {
         @unlink($assetsDir . '/' . $existing['file']);
+    }
+    // PRM_ADV_PUBLIC_UNLINK
+    if ($existing) {
+        @unlink(public_path('assets/extensions/prmadvanched/' . $existing['file']));
     }
     $writeSetting($kinds[$kind]['file'], '');
     $writeSetting($kinds[$kind]['file'] . '_v', (string) time());
